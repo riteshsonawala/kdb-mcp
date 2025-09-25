@@ -1,0 +1,55 @@
+# KDB MCP Service Configuration
+# This file configures KDB+ database connections for the MCP service
+
+databases:
+  # Production database
+  production:
+    host: ${KDB_PROD_HOST:prod-kdb.example.com}
+    port: ${KDB_PROD_PORT:5000}
+    username: ${KDB_PROD_USERNAME:}
+    password: ${KDB_PROD_PASSWORD:}
+    pool_size: 10
+    description: Production KDB+ database for trading data
+
+  # Development database
+  development:
+    host: ${KDB_DEV_HOST:localhost}
+    port: ${KDB_DEV_PORT:5001}
+    username: ${KDB_DEV_USERNAME:}
+    password: ${KDB_DEV_PASSWORD:}
+    pool_size: 5
+    description: Development KDB+ database for testing
+
+  # Analytics database
+  analytics:
+    host: ${KDB_ANALYTICS_HOST:analytics-kdb.example.com}
+    port: ${KDB_ANALYTICS_PORT:5002}
+    username: ${KDB_ANALYTICS_USERNAME:}
+    password: ${KDB_ANALYTICS_PASSWORD:}
+    pool_size: 8
+    description: Analytics KDB+ database for historical data
+
+  # Market data database
+  market_data:
+    host: ${KDB_MARKET_HOST:market-kdb.example.com}
+    port: ${KDB_MARKET_PORT:5003}
+    username: ${KDB_MARKET_USERNAME:}
+    password: ${KDB_MARKET_PASSWORD:}
+    pool_size: 15
+    description: Real-time market data feed
+
+# Logging configuration
+logging:
+  level: ${LOG_LEVEL:INFO}
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: ${LOG_FILE:}  # Optional log file path
+
+# Server configuration
+server:
+  name: kdb-mcp-server
+  version: 0.1.0
+  max_connections: 100
+  timeout: 30  # Query timeout in seconds
+
+# Optional: Default database for queries without explicit database specification
+default_database: development
